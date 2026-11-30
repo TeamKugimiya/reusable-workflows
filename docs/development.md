@@ -43,10 +43,10 @@ uv run scripts/gen_workflow_docs.py --check
 ### Actions 安全稽核
 
 ```bash
-uvx zizmor@1.30.1 --min-severity low --persona regular .
+uvx zizmor@1.33.1 --min-severity low --persona regular .
 ```
 
-`_zizmor.yml` 會於 PR 與 main push 以相同參數執行 [zizmor](https://docs.zizmor.sh/)，finding 以 annotation 標在 diff 上並擋下 PR。設定放在 repo root 的 `zizmor.yml`，zizmor 會自動探索，本地執行不必另外指定 `--config`。zizmor 使用 `_zizmor.yml` 釘選的 Action commit 內建預設版本與 container digest（目前為 1.30.1），由 Renovate 的 `github-actions` manager 更新 Action 時一起更新。不另設 `version` 輸入，避免 Renovate 單獨升級 container 版本後超出 Action 的支援清單，導致 PR 與 main 都出現 `Unknown version`。更新 Action 時也要同步上方本地檢查指令。
+`_zizmor.yml` 會於 PR 與 main push 以相同參數執行 [zizmor](https://docs.zizmor.sh/)，finding 以 annotation 標在 diff 上並擋下 PR。設定放在 repo root 的 `zizmor.yml`，zizmor 會自動探索，本地執行不必另外指定 `--config`。zizmor 使用 `_zizmor.yml` 釘選的 Action commit 內建預設版本與 container digest（目前為 1.33.1），由 Renovate 的 `github-actions` manager 更新 Action 時一起更新。不另設 `version` 輸入，避免 Renovate 單獨升級 container 版本後超出 Action 的支援清單，導致 PR 與 main 都出現 `Unknown version`。更新 Action 時也要同步上方本地檢查指令。
 
 豁免只有兩種寫法，都必須留下原因：
 
