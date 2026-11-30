@@ -46,21 +46,21 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Install Betterleaks v1.8.1
+      - name: Install Betterleaks v1.10.1
         shell: bash
         run: |
           set -euo pipefail
           tool_dir="${RUNNER_TEMP}/security-tools"
           case "$(uname -m)" in
-            x86_64)  slug=linux_x64;   sha=efa407244e1ea8e35f582b8a42becdeac08bdead04f68eb752adda722d583c2a ;;
-            aarch64) slug=linux_arm64; sha=bbb578b12a2f65d7082ab436abf37724232bc71d8a078e3c41336574420f1b48 ;;
+            x86_64)  slug=linux_x64;   sha=c174b42d7aa60caf58c0c3e555c0e4bed01fe6b0d99a412bce777b5af4ce913e ;;
+            aarch64) slug=linux_arm64; sha=62a63199f9f61a6b5e5a6f58f048493db20fbc8c770014f4d903a4d97886e1bf ;;
             *) echo "::error::Betterleaks 沒有 $(uname -m) 的預先計算校驗和"; exit 1 ;;
           esac
-          archive="${RUNNER_TEMP}/betterleaks_1.8.1_${slug}.tar.gz"
+          archive="${RUNNER_TEMP}/betterleaks_1.10.1_${slug}.tar.gz"
           mkdir -p "$tool_dir"
           curl --fail --silent --show-error --location \
             --output "$archive" \
-            "https://github.com/betterleaks/betterleaks/releases/download/v1.8.1/betterleaks_1.8.1_${slug}.tar.gz"
+            "https://github.com/betterleaks/betterleaks/releases/download/v1.10.1/betterleaks_1.10.1_${slug}.tar.gz"
           printf '%s  %s\n' "$sha" "$archive" | sha256sum --check --strict -
           tar -xzf "$archive" -C "$tool_dir" betterleaks
           printf '%s\n' "$tool_dir" >> "$GITHUB_PATH"
